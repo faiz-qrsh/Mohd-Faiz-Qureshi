@@ -339,14 +339,14 @@ function putDetails() {
       break;
 
     case '7':
-      para1.innerHTML = "The Android application Chatbot revolutionizes user interaction through intelligent conversational interfaces. Leveraging natural language processing (NLP) and machine learning algorithms, the app interprets user queries and responds with relevant and contextually accurate information. From answering frequently asked questions to providing personalized recommendations, the Chatbot app streamlines user interactions and enhances user engagement across various domains.";
-      para2.innerHTML = "With its sleek and user-friendly interface, the Chatbot app offers a seamless conversational experience, allowing users to interact with the app effortlessly. Whether it's seeking assistance with customer support inquiries, booking appointments, or accessing information on-demand, the app serves as a virtual assistant that caters to users' needs in real-time. By harnessing the power of AI-driven conversational technology, the Chatbot app aims to redefine user engagement and empower businesses to deliver exceptional customer experiences.";
-      name.innerHTML = "MyBot";
-      category.innerHTML = "Android App";
-      date.innerHTML = "Mar 2023";
-      link.href = "N/A";
-      tech.innerHTML = "XML, Java";
-      association.innerHTML = "Personal Project";
+      para1.innerHTML = "Developed a managed package for BriefingSource.com, optimizing Salesforce applications and enhancing business workflows. Ensured seamless integration with their existing Salesforce environment by providing additional tools and features.";
+      para2.innerHTML = "Created a dynamic LWC component for Deal Support requests to streamline the process. Enhanced code security by incorporating CRUD/FLS enforcement, SOQL injection prevention, and other security best practices.";
+      name.innerHTML = "BriefingSource";
+      category.innerHTML = "Salesforce Managed Package";
+      date.innerHTML = "Nov 2024";
+      link.href = "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000B2ekcEAB";
+      tech.innerHTML = "APEX, LWC, Visualforce";
+      association.innerHTML = "Techila Global Services";
       break;
 
     case '9':
