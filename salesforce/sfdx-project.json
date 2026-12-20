@@ -1,0 +1,5 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "name": "portfolio-inquiries",
+  "sourceApiVersion": "62.0"
+}

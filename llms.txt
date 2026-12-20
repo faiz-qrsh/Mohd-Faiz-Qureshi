@@ -1,0 +1,25 @@
+# Faiz Qureshi · Salesforce Developer & Consultant
+
+> Faiz Qureshi (Mohd Faiz Qureshi) is a 7x certified Salesforce developer and consultant based in India who works remotely with businesses worldwide. He helps companies implement, customise, integrate, fix and support Salesforce, and offers Salesforce bug fixes within 24 hours.
+
+Website: https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/
+Contact: WhatsApp +91 89548 36999 · mohammadfaiz9760@gmail.com · contact form at https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/#contact
+
+## Services
+- Salesforce implementation: Sales, Service, Field Service, Financial Services and Experience Cloud
+- Custom development: Apex, Lightning Web Components (LWC), Flows
+- Integrations: REST APIs and webhooks with ERP, accounting, e-commerce, e-signature, storage and identity systems
+- Agentforce and Einstein AI: service agents, prompt templates
+- Org health checks: trigger consolidation, Workflow/Process Builder to Flow migration, security and test quality
+- Support and enhancements, and Salesforce bug fixes within 24 hours
+
+## Credentials and experience
+- 7x Salesforce certified, including Platform Developer II, Platform Developer I, Administrator and Agentforce Specialist
+- About 3 years of hands-on Salesforce delivery; currently Software Engineer at Valuehub, leading 3 Sales and Service Cloud projects in manufacturing
+- Delivered projects for clients in Singapore, Australia, Norway and India across manufacturing, financial advisory, heavy machinery services, real estate, retail/D2C, fire safety and ISV/SaaS
+- Built QuickField, a Salesforce productivity tool, and an AppExchange managed package
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/mohdfaizqureshi/
+- GitHub: https://github.com/faiz-qrsh
+- Trailblazer: https://www.salesforce.com/trailblazer/faiz-qrsh

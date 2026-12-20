@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>When a portfolio inquiry arrives: set its priority and next-business-day follow-up date, create a follow-up Task for the owner and email them the details. The Task and email steps have fault paths, so a failure there never loses the inquiry.</description>
+    <environments>Default</environments>
+    <interviewLabel>Portfolio Inquiry Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Portfolio Inquiry Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Priority</targetReference>
+        </connector>
+        <object>Portfolio_Inquiry__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+
+    <decisions>
+        <name>Set_Priority</name>
+        <label>Set Priority</label>
+        <locationX>50</locationX>
+        <locationY>100</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Normal_Priority</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Normal</defaultConnectorLabel>
+        <rules>
+            <name>High_Value</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Budget__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>$5k - $15k</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Budget__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>$15k+</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Salesforce Implementation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Service__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Bug Fix (24 hours)</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_High_Priority</targetReference>
+            </connector>
+            <label>High Value</label>
+        </rules>
+    </decisions>
+
+    <assignments>
+        <name>Assign_High_Priority</name>
+        <label>Assign High Priority</label>
+        <locationX>0</locationX>
+        <locationY>200</locationY>
+        <assignmentItems>
+            <assignToReference>varPriority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Inquiry</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Normal_Priority</name>
+        <label>Assign Normal Priority</label>
+        <locationX>100</locationX>
+        <locationY>200</locationY>
+        <assignmentItems>
+            <assignToReference>varPriority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Normal</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Inquiry</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Capture_Fault</name>
+        <label>Capture Fault</label>
+        <locationX>300</locationX>
+        <locationY>500</locationY>
+        <assignmentItems>
+            <assignToReference>varFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <recordUpdates>
+        <name>Update_Inquiry</name>
+        <label>Update Inquiry</label>
+        <locationX>50</locationX>
+        <locationY>300</locationY>
+        <connector>
+            <targetReference>Create_Follow_Up_Task</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Priority__c</field>
+            <value>
+                <elementReference>varPriority</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Follow_Up_Date__c</field>
+            <value>
+                <elementReference>fxFollowUpDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+
+    <recordCreates>
+        <name>Create_Follow_Up_Task</name>
+        <label>Create Follow-Up Task</label>
+        <locationX>50</locationX>
+        <locationY>400</locationY>
+        <connector>
+            <targetReference>Email_Owner</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Capture_Fault</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>fxTaskSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>fxFollowUpDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <elementReference>varPriority</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>$Record.Message__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+
+    <actionCalls>
+        <name>Email_Owner</name>
+        <label>Email Owner</label>
+        <locationX>50</locationX>
+        <locationY>500</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Capture_Fault</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>fxEmailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttEmailBody</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+
+    <formulas>
+        <description>24-hour bug fixes: today. Everything else: next business day (Friday and Saturday move to Monday).</description>
+        <name>fxFollowUpDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(TEXT({!$Record.Service__c}) = &quot;Bug Fix (24 hours)&quot;, TODAY(), CASE(WEEKDAY(TODAY()), 6, TODAY() + 3, 7, TODAY() + 2, TODAY() + 1))</expression>
+    </formulas>
+    <formulas>
+        <name>fxTaskSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;Follow up: &quot; &amp; {!$Record.Full_Name__c} &amp; IF(ISBLANK(TEXT({!$Record.Service__c})), &quot;&quot;, &quot; - &quot; &amp; TEXT({!$Record.Service__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>fxEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>IF(TEXT({!$Record.Service__c}) = &quot;Bug Fix (24 hours)&quot;, &quot;[24h bug fix] &quot;, IF({!varPriority} = &quot;High&quot;, &quot;[High priority] &quot;, &quot;&quot;)) &amp; &quot;New portfolio inquiry &quot; &amp; {!$Record.Name} &amp; &quot; from &quot; &amp; {!$Record.Full_Name__c}</expression>
+    </formulas>
+
+    <textTemplates>
+        <name>ttEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>You have a new inquiry from your portfolio website.
+
+Reference: {!$Record.Name}
+Priority: {!varPriority}
+Follow up by: {!fxFollowUpDate}
+
+Name: {!$Record.Full_Name__c}
+Email: {!$Record.Email__c}
+Company: {!$Record.Company__c}
+Service: {!$Record.Service__c}
+Budget: {!$Record.Budget__c}
+Subject: {!$Record.Subject__c}
+
+Message:
+{!$Record.Message__c}
+
+A follow-up task has been created for you in Salesforce.</text>
+    </textTemplates>
+
+    <variables>
+        <name>varPriority</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varFaultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service__c</fullName>
+    <label>Service</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Salesforce Implementation</fullName>
+                <default>false</default>
+                <label>Salesforce Implementation</label>
+            </value>
+            <value>
+                <fullName>Custom Development</fullName>
+                <default>false</default>
+                <label>Custom Development</label>
+            </value>
+            <value>
+                <fullName>Integration</fullName>
+                <default>false</default>
+                <label>Integration</label>
+            </value>
+            <value>
+                <fullName>Agentforce &amp; AI</fullName>
+                <default>false</default>
+                <label>Agentforce &amp; AI</label>
+            </value>
+            <value>
+                <fullName>Bug Fix (24 hours)</fullName>
+                <default>false</default>
+                <label>Bug Fix (24 hours)</label>
+            </value>
+            <value>
+                <fullName>Org Health Check</fullName>
+                <default>false</default>
+                <label>Org Health Check</label>
+            </value>
+            <value>
+                <fullName>Support &amp; Enhancements</fullName>
+                <default>false</default>
+                <label>Support &amp; Enhancements</label>
+            </value>
+            <value>
+                <fullName>Job Opportunity</fullName>
+                <default>false</default>
+                <label>Job Opportunity</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
