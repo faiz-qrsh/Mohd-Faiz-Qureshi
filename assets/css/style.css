@@ -2122,11 +2122,6 @@ a.info-row:hover span {
   color: var(--text);
 }
 
-/* Leave room for the Agentforce chat button bottom-right */
-body.has-chat .to-top {
-  right: auto;
-  left: 22px;
-}
 
 /* --------------------------------------------------------------------------
    Project details page
@@ -2746,4 +2741,112 @@ body {
   padding: 0 22px 20px;
   color: var(--muted);
   line-height: 1.65;
+}
+
+/* Floating WhatsApp button */
+.wa-float {
+  position: fixed;
+  left: 22px;
+  bottom: 82px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  height: 54px;
+  min-width: 54px;
+  padding: 0 15px;
+  gap: 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14.5px;
+  background: linear-gradient(180deg, #3ee07f, #1fb95a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 30px -10px rgba(31, 185, 90, 0.8);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wa-float i {
+  font-size: 26px;
+}
+
+.wa-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(62, 224, 127, 0.55);
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.wa-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s ease;
+}
+
+.wa-float:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 18px 36px -10px rgba(31, 185, 90, 0.95);
+}
+
+.wa-float:hover .wa-label {
+  max-width: 160px;
+}
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(62, 224, 127, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(62, 224, 127, 0); }
+}
+
+@media (max-width: 640px) {
+  .wa-float {
+    left: 16px;
+    bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions .hide-sm {
+    display: none;
+  }
+
+  .wa-float {
+    height: 50px;
+    min-width: 50px;
+    padding: 0 13px;
+  }
+}
+
+/* Floating buttons, bottom-right: WhatsApp at the bottom, back-to-top above it */
+.wa-float {
+  left: auto;
+  right: 22px;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+  flex-direction: row-reverse;
+}
+
+.to-top {
+  left: auto;
+  right: 25px;
+  bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px));
+}
+
+@media (max-width: 640px) {
+  .wa-float {
+    right: 16px;
+    bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px));
+  }
+
+  .to-top {
+    right: 17px;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px));
+  }
 }

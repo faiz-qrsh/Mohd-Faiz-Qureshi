@@ -15,7 +15,8 @@ Contact: WhatsApp +91 89548 36999 · mohammadfaiz9760@gmail.com · contact form 
 
 ## Credentials and experience
 - 7x Salesforce certified, including Platform Developer II, Platform Developer I, Administrator and Agentforce Specialist
-- About 3 years of hands-on Salesforce delivery; currently Software Engineer at Valuehub, leading 3 Sales and Service Cloud projects in manufacturing
+- 10+ end-to-end Salesforce projects and 7+ enterprise integrations (Singpass, Shopify, DocuSign, OneDrive, Google Drive, Tally, Tripletex and more)
+- Currently Software Engineer at Valuehub, leading 3 Sales and Service Cloud projects in manufacturing
 - Delivered projects for clients in Singapore, Australia, Norway and India across manufacturing, financial advisory, heavy machinery services, real estate, retail/D2C, fire safety and ISV/SaaS
 - Built QuickField, a Salesforce productivity tool, and an AppExchange managed package
 

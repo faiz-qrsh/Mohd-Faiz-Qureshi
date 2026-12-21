@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
-    <description>When a portfolio inquiry arrives: set its priority and next-business-day follow-up date, create a follow-up Task for the owner and email them the details. The Task and email steps have fault paths, so a failure there never loses the inquiry.</description>
+    <description>When a portfolio inquiry arrives: set its priority and next-business-day follow-up date, create a follow-up Task for the owner, send the client a confirmation email and email the owner the details. The Task and email steps have fault paths, so a failure there never loses the inquiry, and a failed client email still notifies the owner.</description>
     <environments>Default</environments>
     <interviewLabel>Portfolio Inquiry Automation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Portfolio Inquiry Automation</label>
@@ -153,7 +153,7 @@
         <locationX>50</locationX>
         <locationY>400</locationY>
         <connector>
-            <targetReference>Email_Owner</targetReference>
+            <targetReference>Email_Client</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Capture_Fault</targetReference>
@@ -198,6 +198,45 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
 
+    <actionCalls>
+        <name>Email_Client</name>
+        <label>Email Client Confirmation</label>
+        <locationX>50</locationX>
+        <locationY>450</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Email_Owner</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Email_Owner</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>CurrentUser</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>fxClientSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>ttClientBody</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
     <actionCalls>
         <name>Email_Owner</name>
         <label>Email Owner</label>
@@ -246,6 +285,34 @@
         <expression>IF(TEXT({!$Record.Service__c}) = &quot;Bug Fix (24 hours)&quot;, &quot;[24h bug fix] &quot;, IF({!varPriority} = &quot;High&quot;, &quot;[High priority] &quot;, &quot;&quot;)) &amp; &quot;New portfolio inquiry &quot; &amp; {!$Record.Name} &amp; &quot; from &quot; &amp; {!$Record.Full_Name__c}</expression>
     </formulas>
 
+    <formulas>
+        <name>fxClientSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;Thanks for reaching out - your reference is &quot; &amp; {!$Record.Name}</expression>
+    </formulas>
+    <formulas>
+        <description>What the client can expect next, depending on the service they chose.</description>
+        <name>fxClientNextStep</name>
+        <dataType>String</dataType>
+        <expression>IF(TEXT({!$Record.Service__c}) = &quot;Bug Fix (24 hours)&quot;, &quot;I'll review the issue today and confirm the 24-hour fix timeline with you.&quot;, &quot;I'll read through the details and reply within one business day, usually much sooner.&quot;)</expression>
+    </formulas>
+
+    <textTemplates>
+        <name>ttClientBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!$Record.Full_Name__c},
+
+Thanks for getting in touch. I've received your message and logged it under reference {!$Record.Name}.
+
+{!fxClientNextStep}
+
+If it's urgent, message me on WhatsApp: https://wa.me/918954836999 (mention {!$Record.Name}).
+
+Best regards,
+Faiz Qureshi
+Salesforce Developer &amp; Consultant · 7x Certified
+https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/</text>
+    </textTemplates>
     <textTemplates>
         <name>ttEmailBody</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

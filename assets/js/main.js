@@ -160,6 +160,12 @@
     });
   }
 
+  /* ---------- "Book a free call" buttons ----------
+     Paste your Calendly (or Google Calendar booking) link here.
+     While it's empty, the buttons open WhatsApp with a ready-made booking message. */
+  const BOOKING_URL = "";
+  if (BOOKING_URL) $$("a[data-book]").forEach((a) => (a.href = BOOKING_URL));
+
   /* ---------- Links that pre-select a service in the contact form ---------- */
   $$("a[data-service]").forEach((a) =>
     a.addEventListener("click", () => {
