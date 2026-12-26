@@ -9,7 +9,7 @@
       date: "2025 – Present",
       association: "Personal Product",
       tech: "JavaScript, Chrome Extension APIs, Salesforce APIs, HTML, CSS",
-      link: "https://lnkd.in/gpvrSP5z",
+      link: "https://chromewebstore.google.com/detail/salesforce-quickfield/ncooachkcmnpppafhnjdnaeipnklbopk",
       linkTitle: "Install",
       linkLabel: "Chrome Web Store",
       icon: "bx-extension",
