@@ -174,6 +174,13 @@
     })
   );
 
+  /* Links from other pages: index.html?service=Integration#contact */
+  const wanted = new URLSearchParams(location.search).get("service");
+  const serviceSelect = $("#cf-service");
+  if (wanted && serviceSelect && [...serviceSelect.options].some((o) => o.value === wanted)) {
+    serviceSelect.value = wanted;
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

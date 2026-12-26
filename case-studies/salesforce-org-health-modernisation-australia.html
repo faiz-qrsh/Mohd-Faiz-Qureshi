@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Org health · Australia · Case study · Faiz</title>
+    <meta name="description" content="Case study: Salesforce technical-debt clean-up for an Australian org: one trigger per object, Workflow Rules and Process Builders migrated to Flows, FLS enforcement, custom metadata instead of hard-coded IDs, and stronger tests." />
+    <meta name="author" content="Faiz Qureshi" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/case-studies/salesforce-org-health-modernisation-australia.html" />
+    <meta name="theme-color" content="#063540" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Faiz Qureshi · Salesforce Developer &amp; Consultant" />
+    <meta property="og:title" content="Salesforce org health clean-up and modernisation for an Australian business" />
+    <meta property="og:description" content="An org with overlapping triggers and legacy automation was brought in line with Salesforce best practices, so the team can change it safely." />
+    <meta property="og:url" content="https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/case-studies/salesforce-org-health-modernisation-australia.html" />
+    <meta property="og:image" content="https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/assets/img/new-profile.jpeg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Salesforce org health clean-up and modernisation for an Australian business" />
+    <meta name="twitter:description" content="An org with overlapping triggers and legacy automation was brought in line with Salesforce best practices, so the team can change it safely." />
+
+    <link href="../assets/img/fav-profile.png" rel="icon" type="image/png" sizes="64x64" />
+    <link href="../assets/img/fav-profile-192.png" rel="icon" type="image/png" sizes="192x192" />
+    <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="../assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Salesforce org health clean-up and modernisation for an Australian business",
+        "description": "Case study: Salesforce technical-debt clean-up for an Australian org: one trigger per object, Workflow Rules and Process Builders migrated to Flows, FLS enforcement, custom metadata instead of hard-coded IDs, and stronger tests.",
+        "url": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/case-studies/salesforce-org-health-modernisation-australia.html",
+        "image": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/assets/img/new-profile.jpeg",
+        "author": {
+          "@type": "Person",
+          "@id": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/#person",
+          "name": "Faiz Qureshi",
+          "url": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/#person",
+          "name": "Faiz Qureshi"
+        },
+        "mainEntityOfPage": "https://faiz-qrsh.github.io/Mohd-Faiz-Qureshi/case-studies/salesforce-org-health-modernisation-australia.html",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="blob b4"></span>
+    </div>
+
+    <header class="nav glass" id="nav">
+      <a href="../index.html" class="brand">
+        <img src="../assets/img/new-profile.jpeg" alt="" />
+        <span>Faiz Qureshi</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#services">Services</a></li>
+          <li><a href="../index.html#case-studies" class="active">Case studies</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="../index.html?service=Org%20Health%20Check#contact"><i class="bx bx-edit"></i> Start a project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <i class="bx bx-menu"></i>
+      </button>
+    </header>
+
+    <main id="main" class="details">
+      <div class="container">
+        <div class="crumbs">
+          <a href="../index.html">Home</a> <i class="bx bx-chevron-right"></i>
+          <a href="../index.html#case-studies">Case studies</a> <i class="bx bx-chevron-right"></i>
+          <span>Org health · Australia</span>
+        </div>
+
+        <span class="eyebrow" data-aos="fade-up"><i class="bx bx-book-open"></i> Case study</span>
+        <h1 data-aos="fade-up">Salesforce org health clean-up and modernisation for an Australian business</h1>
+        <p class="cs-lead" data-aos="fade-up">An org with overlapping triggers and legacy automation was brought in line with Salesforce best practices, so the team can change it safely.</p>
+        <div class="cs-meta" data-aos="fade-up">
+          <span class="chip">Existing org</span>
+          <span class="chip">Australia</span>
+          <span class="chip">Apr 2025 – Aug 2025</span>
+        </div>
+
+        <div class="cs-body">
+          <div>
+            <section class="card glass cs-block" data-aos="fade-up">
+              <h2><i class="bx bx-target-lock"></i> The challenge</h2>
+              <p>The org had several triggers on the same objects, automation spread across Workflow Rules and Process Builders (both being retired by Salesforce), hard-coded record IDs and tests that checked coverage rather than behaviour.</p>
+              <p>That made every change risky: the order of execution was hard to predict, and deployments between environments could break.</p>
+            </section>
+            <section class="card glass cs-block" data-aos="fade-up">
+              <h2><i class="bx bx-wrench"></i> What I built</h2>
+              <ul>
+                <li>Consolidated multiple triggers into <strong>one trigger per object</strong>.</li>
+                <li>Migrated <strong>Workflow Rules and Process Builders to Flows</strong>.</li>
+                <li>Enforced <strong>field-level security</strong> checks in Apex.</li>
+                <li>Replaced <strong>hard-coded IDs</strong> with dynamic queries and custom metadata.</li>
+                <li>Added <strong>fault handling</strong> to Flows, and strengthened test classes with <strong>system asserts</strong>.</li>
+              </ul>
+            </section>
+            <section class="card glass cs-block" data-aos="fade-up">
+              <h2><i class="bx bx-trending-up"></i> What changed</h2>
+              <ul>
+                <li>Automation runs in a predictable order, from one place per object.</li>
+                <li>Legacy automation is on Flows, ahead of Salesforce's retirement of Workflow Rules and Process Builder.</li>
+                <li>Configuration moves between sandboxes and production without breaking on record IDs.</li>
+                <li>Failures surface clearly instead of silently, and tests prove the behaviour, not just the coverage.</li>
+              </ul>
+            </section>
+          </div>
+
+          <aside class="card glass cs-side" data-aos="fade-up" data-aos-delay="100">
+            <h3>At a glance</h3>
+            <ul class="facts">
+              <li><b>Industry</b><span>Existing org, multiple teams</span></li>
+              <li><b>Country</b><span>Australia</span></li>
+              <li><b>Focus</b><span>Technical debt, security, maintainability</span></li>
+              <li><b>Tech</b><span>Apex, Triggers, Flows, Custom Metadata, Test Classes</span></li>
+              <li><b>Delivered at</b><span>Techila Global Services (employer). The client's name is confidential.</span></li>
+            </ul>
+            <a class="btn btn-primary" href="../index.html?service=Org%20Health%20Check#contact"><i class="bx bx-edit"></i> Need something similar?</a>
+            <a class="btn btn-glass" href="https://wa.me/918954836999?text=Hi%20Faiz%2C%20I%20read%20your%20case%20study%20%22Salesforce%20org%20health%20clean-up%20and%20modernisation%20for%20an%20Australian%20business%22%20and%20I'd%20like%20to%20discuss%20something%20similar." target="_blank" rel="noopener"><i class="bx bxl-whatsapp"></i> Chat on WhatsApp</a>
+          </aside>
+        </div>
+
+        <div class="cs-more">
+          <p class="mini-title">More case studies</p>
+          <div class="case-grid">
+            <a class="case-card glass lift" href="singpass-fsc-financial-advisory-singapore.html">
+              <span class="kicker"><i class="bx bx-map"></i> Singpass + FSC · Singapore</span>
+              <h3>Singpass + Financial Services Cloud for a Singapore advisory firm</h3>
+              <span class="more">Read case study <i class="bx bx-right-arrow-alt"></i></span>
+            </a>
+            <a class="case-card glass lift" href="agentforce-shopify-service-agent-d2c.html">
+              <span class="kicker"><i class="bx bx-map"></i> Agentforce + Shopify · India</span>
+              <h3>Agentforce service agent with Shopify order lookups for a D2C brand</h3>
+              <span class="more">Read case study <i class="bx bx-right-arrow-alt"></i></span>
+            </a>
+            <a class="case-card glass lift" href="field-service-tripletex-heavy-machinery-norway.html">
+              <span class="kicker"><i class="bx bx-map"></i> Field Service + Tripletex · Norway</span>
+              <h3>Field Service rollout with Tripletex accounting for a heavy-machinery service company</h3>
+              <span class="more">Read case study <i class="bx bx-right-arrow-alt"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner glass">
+          <span>© <span id="year">2026</span> Faiz Qureshi · <a class="brand-handle" href="https://www.instagram.com/faiz.sfdev/" target="_blank" rel="noopener">faiz.sfdev</a></span>
+          <div class="socials">
+            <a href="https://www.instagram.com/faiz.sfdev/" target="_blank" rel="noopener" aria-label="Instagram @faiz.sfdev"><i class="bx bxl-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/mohdfaizqureshi/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+            <a href="https://www.salesforce.com/trailblazer/faiz-qrsh" target="_blank" rel="noopener" aria-label="Trailblazer"><i class="bx bx-cloud"></i></a>
+            <a href="https://github.com/faiz-qrsh" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a href="https://wa.me/918954836999?text=Hi%20Faiz%2C%20I%20read%20your%20case%20study%20%22Salesforce%20org%20health%20clean-up%20and%20modernisation%20for%20an%20Australian%20business%22%20and%20I'd%20like%20to%20discuss%20something%20similar." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <i class="bx bxl-whatsapp"></i><span class="wa-label">Chat on WhatsApp</span>
+    </a>
+
+    <script src="../assets/vendor/aos/aos.js"></script>
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

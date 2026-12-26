@@ -2850,3 +2850,287 @@ body {
     bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px));
   }
 }
+
+/* --------------------------------------------------------------------------
+   faiz.sfdev additions: trust strip, case studies, earlier work
+   -------------------------------------------------------------------------- */
+
+/* Footer brand handle */
+.brand-handle {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+/* "How I work" trust strip */
+.trust {
+  margin-top: 22px;
+}
+
+.trust-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.trust-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.trust-list i {
+  flex: none;
+  font-size: 22px;
+  color: var(--sky);
+  margin-top: 1px;
+}
+
+.trust-list span {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.trust-list b {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+/* Case studies */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 24px;
+  color: inherit;
+}
+
+.case-card .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bae6fd;
+  margin-bottom: 8px;
+}
+
+.case-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.case-card p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.case-card .chips {
+  margin-top: auto;
+}
+
+.case-card:hover .more i {
+  transform: translateX(4px);
+}
+
+/* Collapsed "Earlier work" / "Earlier experience" */
+.earlier {
+  margin-top: 22px;
+  border-radius: 22px;
+  padding: 0;
+}
+
+.t-item .earlier {
+  margin-top: 0;
+}
+
+.earlier summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.earlier summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier summary .icon-tile {
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  margin: 0;
+  flex: none;
+}
+
+.earlier-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.earlier-text b {
+  font-size: 16.5px;
+}
+
+.earlier-text small {
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.earlier summary > i {
+  font-size: 22px;
+  color: var(--sky);
+  transition: transform 0.25s ease;
+}
+
+.earlier[open] summary > i {
+  transform: rotate(180deg);
+}
+
+.earlier > .project-grid,
+.earlier > .t-compact {
+  padding: 4px 16px 16px;
+}
+
+/* Case study pages */
+.cs-lead {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.cs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.cs-body {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.cs-block + .cs-block {
+  margin-top: 22px;
+}
+
+.cs-block h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.cs-block h2 i {
+  color: var(--sky);
+}
+
+.cs-block p,
+.cs-block li {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.cs-block p + p {
+  margin-top: 12px;
+}
+
+.cs-block ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.cs-block li strong,
+.cs-block p strong {
+  color: var(--text);
+}
+
+.cs-side {
+  position: sticky;
+  top: 110px;
+}
+
+.cs-side .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.cs-more {
+  margin-top: 28px;
+}
+
+.cs-more .case-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1080px) {
+  .trust-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .cs-body {
+    grid-template-columns: 1fr;
+  }
+  .cs-side {
+    position: static;
+  }
+  .cs-more .case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trust-list li:last-child {
+    grid-column: 1 / -1;
+  }
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+  .case-card {
+    padding: 20px;
+  }
+  .earlier > .project-grid,
+  .earlier > .t-compact {
+    padding: 4px 10px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .crumbs {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 13px;
+  }
+  .crumbs a,
+  .crumbs span {
+    white-space: nowrap;
+  }
+}
